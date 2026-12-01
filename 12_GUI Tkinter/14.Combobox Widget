@@ -1,0 +1,116 @@
+
+# Combobox Widget in Tkinter
+import tkinter as tk
+from tkinter import ttk
+
+# Create Main Window
+root = tk.Tk()
+root.title("Combobox Widget")
+root.geometry("700x650")
+
+
+
+# Function to Show Selected Value
+def show_value():
+    print("Selected Course:", combo1.get())
+
+
+
+# 1. Simple Combobox
+combo1 = ttk.Combobox(root)
+
+combo1["values"] = (
+    "Python",
+    "Java",
+    "C",
+    "C++",
+    "JavaScript"
+)
+
+combo1.pack(pady=10)
+
+
+
+# 2. Combobox with Default Selection
+combo1.current(0)
+
+
+
+# 3. Combobox with Width
+combo2 = ttk.Combobox(
+    root,
+    width=25
+)
+
+combo2["values"] = (
+    "Apple",
+    "Mango",
+    "Orange",
+    "Banana"
+)
+
+combo2.pack(pady=10)
+
+
+
+# 4. Readonly Combobox
+combo3 = ttk.Combobox(
+    root,
+    state="readonly"
+)
+
+combo3["values"] = (
+    "India",
+    "USA",
+    "Japan",
+    "Canada"
+)
+
+combo3.current(0)
+
+combo3.pack(pady=10)
+
+
+
+# 5. Editable Combobox
+combo4 = ttk.Combobox(root)
+
+combo4["values"] = (
+    "Red",
+    "Green",
+    "Blue"
+)
+
+combo4.pack(pady=10)
+
+
+
+# 6. Combobox with Font
+combo5 = ttk.Combobox(
+    root,
+    font=("Arial", 13)
+)
+
+combo5["values"] = (
+    "HTML",
+    "CSS",
+    "Bootstrap"
+)
+
+combo5.pack(pady=10)
+
+
+
+# 7. Button to Show Selected Value
+button = tk.Button(
+    root,
+    text="Show Selection",
+    command=show_value
+)
+
+button.pack(pady=20)
+
+
+
+# Run the Window
+root.mainloop()
